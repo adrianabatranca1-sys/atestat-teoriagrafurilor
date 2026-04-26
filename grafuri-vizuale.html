@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Grafuri Vizuale</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: #93c5fd;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.container {
+    padding: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 15px;
+    width: 70%;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+canvas {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.info {
+    margin-top: 10px;
+    color: #93c5fd;
+    min-height: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Grafuri Vizuale Interactive</h1>
+    <nav>
+        <a href="index.html">Acasă</a>
+        <a href="teorie.html">Teorie</a>
+        <a href="algoritmi.html">Algoritmi</a>
+        <a href="graf.html">Graf Interactiv</a>
+        <a href="quiz.html">Quiz</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Graf neorientat</h2>
+<canvas id="g1" width="300" height="200"></canvas>
+<p class="info" id="info1"></p>
+</div>
+
+<div class="card">
+<h2>Graf orientat</h2>
+<canvas id="g2" width="300" height="200"></canvas>
+<p class="info" id="info2"></p>
+</div>
+
+<div class="card">
+<h2>Graf complet</h2>
+<canvas id="g3" width="300" height="200"></canvas>
+<p class="info" id="info3"></p>
+</div>
+
+<div class="card">
+<h2>Graf conex</h2>
+<canvas id="g4" width="300" height="200"></canvas>
+<p class="info" id="info4"></p>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Graf Eulerian</h2>
+<canvas id="g5" width="300" height="200"></canvas>
+<p class="info" id="info5"></p>
+</div>
+
+<div class="card">
+<h2>Graf Hamiltonian</h2>
+<canvas id="g6" width="300" height="200"></canvas>
+<p class="info" id="info6"></p>
+</div>
+
+<script>
+
+function drawGraph(canvasId, edges, options){
+    let c = document.getElementById(canvasId);
+    let ctx = c.getContext("2d");
+
+    let nodes = [
+        {x:50,y:100},
+        {x:150,y:50},
+        {x:150,y:150},
+        {x:250,y:100}
+    ];
+
+    function render(highlight=-1){
+        ctx.clearRect(0,0,300,200);
+
+        edges.forEach((e,i)=>{
+            let a = nodes[e[0]];
+            let b = nodes[e[1]];
+
+            ctx.strokeStyle = (i===highlight) ? "orange" : "#60a5fa";
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+
+            if(options.arrows){
+                ctx.fillStyle="white";
+                ctx.fillText(">", (a.x+b.x)/2, (a.y+b.y)/2);
+            }
+        });
+
+        nodes.forEach((n,i)=>{
+            ctx.beginPath();
+            ctx.arc(n.x,n.y,15,0,Math.PI*2);
+            ctx.fillStyle = "#3b82f6";
+            ctx.fill();
+            ctx.fillStyle="white";
+            ctx.fillText(i,n.x-5,n.y+5);
+        });
+    }
+
+    render();
+
+    // hover efect
+    c.addEventListener("mousemove", e=>{
+        let rect = c.getBoundingClientRect();
+        let mx = e.clientX - rect.left;
+        let my = e.clientY - rect.top;
+
+        edges.forEach((edge,i)=>{
+            let a = nodes[edge[0]];
+            let b = nodes[edge[1]];
+
+            let dist = Math.abs((b.y-a.y)*mx - (b.x-a.x)*my + b.x*a.y - b.y*a.x) /
+                       Math.sqrt((b.y-a.y)*2 + (b.x-a.x)*2);
+
+            if(dist < 5){
+                render(i);
+            }
+        });
+    });
+
+    // click explicatii
+    c.addEventListener("click", ()=>{
+        document.getElementById(options.info).innerText = options.text;
+    });
+}
+
+// apeluri
+drawGraph("g1", [[0,1],[1,2],[2,3]], {
+    arrows:false,
+    info:"info1",
+    text:"Graf neorientat: muchiile nu au direcție."
+});
+
+drawGraph("g2", [[0,1],[1,2],[2,3]], {
+    arrows:true,
+    info:"info2",
+    text:"Graf orientat: muchiile au direcție."
+});
+
+drawGraph("g3", [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]], {
+    arrows:false,
+    info:"info3",
+    text:"Graf complet: toate nodurile sunt conectate."
+});
+
+
+drawGraph("g4", [[0,1],[1,2],[2,3]], {
+    arrows:false,
+    info:"info4",
+    text:"Graf conex: există drum între orice două noduri."
+});
+drawGraph("g5", [[0,1],[1,2],[2,3],[3,0]], {
+    arrows:false,
+    info:"info5",
+    text:"Graf eulerian: există un ciclu care parcurge toate muchiile o singură dată."
+});
+
+drawGraph("g6", [[0,1],[1,2],[2,3],[3,0],[0,2]], {
+    arrows:false,
+    info:"info6",
+    text:"Graf hamiltonian: există un ciclu care trece prin toate nodurile o singură dată."
+});
+</script>
+
+</body>
+</html>

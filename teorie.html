@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Teorie Grafuri</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: #93c5fd;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.container {
+    padding: 30px;
+}
+
+.intro, .column {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.split {
+    display: flex;
+    gap: 20px;
+}
+
+.column {
+    width: 50%;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+h2 {
+    color: #60a5fa;
+}
+
+h3 {
+    color: #93c5fd;
+}
+
+ul {
+    line-height: 1.6;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Teoria Grafurilor</h1>
+    <nav>
+        <a href="index.html">Acasă</a>
+        <a href="teorie.html">Teorie</a>
+        <a href="algoritmi.html">Algoritmi</a>
+        <a href="graf.html">Graf</a>
+        <a href="quiz.html">Quiz</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<!-- INTRO -->
+<div class="intro">
+<h2>Definiția generală</h2>
+
+<p>
+Un graf este o structură matematică definită ca G = (V, E), unde V este mulțimea nodurilor,
+iar E este mulțimea muchiilor sau arcelor. Grafurile modelează relații între obiecte și sunt
+folosite în informatică, rețele și transport.
+</p>
+
+<p>
+Acestea permit rezolvarea unor probleme precum determinarea drumului minim sau analiza conexiunilor.
+</p>
+</div>
+
+<div class="split">
+
+<!-- GRAFURI NEORIENTATE -->
+<div class="column">
+
+<h2>Grafuri Neorientate</h2>
+
+<h3>Definiție</h3>
+<p>Un graf neorientat este o structură G = (V, E), unde V este mulțimea nodurilor, iar E este mulțimea muchiilor neorientate, fiecare muchie fiind o pereche neordonată de noduri (x, y).</p>
+
+<h3>Terminologie</h3>
+<ul>
+<li><b>Nod (vârf)</b> – element al mulțimii V</li>
+<li><b>Muchie</b> – legătură între două noduri</li>
+<li><b>Noduri adiacente</b> – două noduri unite printr-o muchie</li>
+<li><b>Muchii incidente</b> – muchii care au un nod comun</li>
+<li><b>Vecini</b> – nodurile adiacente unui nod dat</li>
+</ul>
+
+<h3>Proprietăți</h3>
+<ul>
+<li>Muchiile nu au direcție</li>
+<li>(x,y) = (y,x)</li>
+<li>Nu există orientare a legăturilor</li>
+</ul>
+
+<h3>Gradul unui nod</h3>
+<ul>
+<li><b>Gradul unui nod</b> = numărul de muchii incidente</li>
+<li>Grad 0 → nod izolat</li>
+<li>Grad 1 → nod terminal</li>
+</ul>
+
+<h3>Teoreme</h3>
+<ul>
+<li>Suma gradelor tuturor nodurilor = 2 × numărul de muchii</li>
+<li>Suma gradelor este întotdeauna pară</li>
+<li>Numărul nodurilor de grad impar este par</li>
+</ul>
+
+<h3>Tipuri de grafuri</h3>
+<ul>
+<li><b>Graf nul</b> – nu are muchii</li>
+<li><b>Graf complet</b> – fiecare nod este conectat cu toate celelalte</li>
+<li><b>Graf regulat</b> – toate nodurile au același grad</li>
+<li><b>Graf bipartit</b> – nodurile pot fi împărțite în două mulțimi disjuncte</li>
+<li><b>Graf bipartit complet</b> – fiecare nod dintr-o mulțime este conectat cu toate nodurile din cealaltă</li>
+</ul>
+
+<h3>Subgrafuri</h3>
+<ul>
+<li><b>Subgraf</b> – graf obținut dintr-un graf inițial prin eliminarea unor noduri/muchii</li>
+<li><b>Graf parțial</b> – are aceleași noduri, dar mai puține muchii</li>
+<li><b>Graf complementar</b> – conține toate muchiile care nu sunt în graful inițial</li>
+</ul>
+
+<h3>Reprezentare</h3>
+<ul>
+<li><b>Matrice de adiacență</b> – matrice n×n unde 1 indică existența unei muchii</li>
+<li><b>Liste de adiacență</b> – fiecare nod are lista vecinilor</li>
+</ul>
+
+<h3>Lanțuri și cicluri</h3>
+<ul>
+<li><b>Lanț</b> – succesiune de noduri conectate</li>
+<li><b>Lanț elementar</b> – fără repetarea nodurilor</li>
+<li><b>Ciclu</b> – lanț care începe și se termină în același nod</li>
+<li><b>Ciclu elementar</b> – fără repetări de noduri (în afară de primul/ultimul)</li>
+</ul>
+
+<h3>Conexitate</h3>
+<ul>
+<li><b>Graf conex</b> – există drum între orice două noduri</li>
+<li><b>Componentă conexă</b> – subgraf conex maximal</li>
+<li><b>Graf biconex</b> – eliminarea unui nod nu îl deconectează</li>
+</ul>
+
+<h3>Arbori</h3>
+<ul>
+<li><b>Arbore</b> – graf conex fără cicluri</li>
+<li>Un arbore cu n noduri are n-1 muchii</li>
+</ul>
+
+<h3>Grafuri speciale</h3>
+<ul>
+<li><b>Graf eulerian</b> – conține un ciclu care parcurge fiecare muchie o singură dată</li>
+<li><b>Graf hamiltonian</b> – conține un ciclu care trece prin fiecare nod o singură dată</li>
+</ul>
+</div>
+
+<!-- GRAFURI ORIENTATE -->
+<div class="column">
+
+<h2>Grafuri Orientate</h2>
+
+<h3>Definiție</h3>
+<p>
+Un graf orientat (sau digraf) este o structură G = (V, A), unde V este mulțimea nodurilor,
+iar A este mulțimea arcelor. Fiecare arc este o pereche ordonată de noduri (x, y),
+ceea ce înseamnă că există o direcție de la x la y.
+</p>
+
+<h3>Terminologie</h3>
+<ul>
+<li><b>Arc</b> – legătură orientată între două noduri (x → y)</li>
+<li><b>Succesor</b> – nodul în care ajunge arcul</li>
+<li><b>Predecesor</b> – nodul din care pleacă arcul</li>
+<li><b>Vecini</b> – nodurile conectate prin arce</li>
+</ul>
+
+<h3>Graduri</h3>
+<ul>
+<li><b>Grad exterior (d⁺)</b> – numărul de arce care pleacă dintr-un nod</li>
+<li><b>Grad interior (d⁻)</b> – numărul de arce care intră într-un nod</li>
+<li>Pentru fiecare nod: d = d⁺ + d⁻</li>
+</ul>
+
+<h3>Proprietăți</h3>
+<ul>
+<li>Muchiile sunt orientate</li>
+<li>(x → y) ≠ (y → x)</li>
+<li>Direcția influențează parcurgerea grafului</li>
+</ul>
+
+<h3>Tipuri de grafuri orientate</h3>
+<ul>
+<li><b>Graf tare conex</b> – există drum orientat între orice două noduri, în ambele sensuri</li>
+<li><b>Graf slab conex</b> – devine conex dacă ignorăm orientarea arcelor</li>
+</ul>
+
+<h3>Drumuri și cicluri</h3>
+<ul>
+<li><b>Drum orientat</b> – succesiune de noduri legate prin arce respectând direcția</li>
+<li><b>Lanț orientat</b> – drum fără repetarea arcelor</li>
+<li><b>Ciclu orientat</b> – drum care începe și se termină în același nod</li>
+<li><b>Ciclu elementar</b> – fără repetări de noduri</li>
+</ul>
+
+<h3>Reprezentare</h3>
+<ul>
+<li><b>Matrice de adiacență</b> – matrice n×n unde A[i][j] = 1 dacă există arc de la i la j</li>
+<li><b>Liste de succesor</b> – fiecare nod reține lista nodurilor către care are arce</li>
+</ul>
+
+<h3>Proprietăți importante</h3>
+<ul>
+<li>Suma gradelor exterioare = suma gradelor interioare = numărul de arce</li>
+</ul>
+
+<h3>Aplicații</h3>
+<ul>
+<li><b>Rețele sociale</b> – follow (nu e reciproc)</li>
+<li><b>Internet</b> – linkuri între pagini</li>
+<li><b>Planificare</b> – dependențe între activități</li>
+<li><b>Grafuri de flux</b> – transport, rețele</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

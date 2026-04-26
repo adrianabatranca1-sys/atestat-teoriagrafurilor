@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Algoritmi Grafuri</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+}
+
+header {
+    padding: 20px;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: #93c5fd;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.container {
+    padding: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.highlight {
+    color: #60a5fa;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Algoritmi și Aplicații</h1>
+    <nav>
+        <a href="index.html">Acasă</a>
+        <a href="teorie.html">Teorie</a>
+        <a href="algoritmi.html">Algoritmi</a>
+        <a href="graf.html">Graf Interactiv</a>
+<a href="quiz.html">Quiz</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Parcurgerea BFS (Breadth-First Search)</h2>
+<p>
+Algoritmul <span class="highlight">BFS</span> parcurge graful nivel cu nivel, pornind de la un nod inițial.
+Se utilizează o <strong>coadă</strong> pentru a reține nodurile care urmează să fie vizitate.
+</p>
+
+<ul>
+<li>Se pornește de la un nod inițial</li>
+<li>Se vizitează toți vecinii lui</li>
+<li>Se continuă cu vecinii acestora</li>
+</ul>
+
+<p><strong>Avantaj:</strong> găsește cel mai scurt drum într-un graf neponderat.</p>
+</div>
+<div class="card">
+<h2>Implementare BFS în C++</h2>
+
+<pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;int&gt; graf[100];
+bool vizitat[100];
+
+void BFS(int start) {
+    queue&lt;int&gt; q;
+    q.push(start);
+    vizitat[start] = true;
+
+    while(!q.empty()) {
+        int nod = q.front();
+        q.pop();
+        cout &lt;&lt; nod &lt;&lt; " ";
+
+        for(int vecin : graf[nod]) {
+            if(!vizitat[vecin]) {
+                vizitat[vecin] = true;
+                q.push(vecin);
+            }
+        }
+    }
+}
+
+int main() {
+    int n, m, x, y;
+    cin &gt;&gt; n &gt;&gt; m;
+
+    for(int i = 0; i &lt; m; i++) {
+        cin &gt;&gt; x &gt;&gt; y;
+        graf[x].push_back(y);
+        graf[y].push_back(x);
+    }
+
+    BFS(1);
+}
+</pre>
+
+<p><b>Explicație:</b> BFS folosește o coadă și parcurge graful nivel cu nivel.</p>
+</div>
+
+<div class="card">
+<h2>Parcurgerea DFS (Depth-First Search)</h2>
+<p>
+Algoritmul <span class="highlight">DFS</span> explorează graful în adâncime, mergând cât mai departe pe un drum înainte de a reveni.
+</p>
+
+<ul>
+<li>Se folosește stivă (sau recursivitate)</li>
+<li>Se explorează complet un drum</li>
+<li>Apoi se revine</li>
+</ul>
+
+<p><strong>Avantaj:</strong> util pentru detectarea ciclurilor și componente conexe.</p>
+</div>
+
+<div class="card">
+<h2>Implementare DFS în C++</h2>
+
+<pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+vector&lt;int&gt; graf[100];
+bool vizitat[100];
+
+void DFS(int nod) {
+    vizitat[nod] = true;
+    cout &lt;&lt; nod &lt;&lt; " ";
+
+    for(int vecin : graf[nod]) {
+        if(!vizitat[vecin]) {
+            DFS(vecin);
+        }
+    }
+}
+
+int main() {
+    int n, m, x, y;
+    cin &gt;&gt; n &gt;&gt; m;
+
+    for(int i = 0; i &lt; m; i++) {
+        cin &gt;&gt; x &gt;&gt; y;
+        graf[x].push_back(y);
+        graf[y].push_back(x);
+    }
+
+    DFS(1);
+}
+</pre>
+
+<p><b>Explicație:</b> DFS folosește recursivitatea și explorează în adâncime.</p>
+</div>
+
+<div class="card">
+<h2>Aplicații ale grafurilor</h2>
+
+<ul>
+<li><span class="highlight">Rețele sociale</span> – utilizatorii sunt noduri, relațiile sunt muchii</li>
+<li><span class="highlight">Google Maps</span> – orașele sunt noduri, drumurile sunt muchii</li>
+<li><span class="highlight">Internetul</span> – calculatoarele sunt noduri conectate</li>
+<li><span class="highlight">Transport</span> – rute optime între locații</li>
+</ul>
+
+</div>
+
+<div class="card">
+<h2>De ce sunt importante grafurile?</h2>
+<p>
+Grafurile sunt fundamentale în informatică deoarece permit modelarea relațiilor complexe 
+și rezolvarea unor probleme reale precum găsirea drumului optim sau analiza rețelelor.
+</p>
+</div>
+
+
+
+</div>
+
+</body>
+</html>

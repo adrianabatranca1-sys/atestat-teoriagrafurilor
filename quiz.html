@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Grafuri</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: #93c5fd;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+.container {
+    padding: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 15px;
+    width: 60%;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+#result {
+    font-size: 22px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Quiz - Teoria Grafurilor</h1>
+    <nav>
+        <a href="index.html">Acasă</a>
+        <a href="teorie.html">Teorie</a>
+        <a href="algoritmi.html">Algoritmi</a>
+        <a href="graf.html">Graf Interactiv</a>
+        <a href="quiz.html">Quiz</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2 id="question">Întrebarea apare aici</h2>
+        <div id="answers"></div>
+    </div>
+
+    <p id="result"></p>
+    <button onclick="restartQuiz()">Reîncepe</button>
+</div>
+
+<script>
+
+const questions = [
+{q:"Ce este un graf?",a:["Mulțime de noduri și muchii","Un algoritm"],correct:0},
+{q:"Ce reprezintă o muchie?",a:["Legătura între două noduri","Un nod"],correct:0},
+{q:"Ce este un graf complet?",a:["Toate nodurile sunt conectate","Nu are muchii"],correct:0},
+{q:"Ce este gradul unui nod?",a:["Numărul de muchii incidente","Numărul de noduri"],correct:0},
+{q:"Ce este un nod izolat?",a:["Grad 0","Grad 1"],correct:0},
+{q:"Ce este un graf conex?",a:["Există drum între orice două noduri","Nu are muchii"],correct:0},
+{q:"Ce este un ciclu?",a:["Lanț închis","Nod izolat"],correct:0},
+{q:"Ce este BFS?",a:["Parcurgere pe niveluri","Parcurgere în adâncime"],correct:0},
+{q:"Ce este DFS?",a:["Parcurgere în adâncime","Parcurgere pe niveluri"],correct:0},
+{q:"Ce este un graf orientat?",a:["Muchii cu direcție","Muchii fără direcție"],correct:0},
+{q:"Ce este un arbore?",a:["Graf conex fără cicluri","Graf complet"],correct:0},
+{q:"Ce este un graf eulerian?",a:["Parcurge toate muchiile o singură dată","Parcurge nodurile"],correct:0},
+{q:"Ce este un graf hamiltonian?",a:["Parcurge toate nodurile o singură dată","Parcurge muchiile"],correct:0},
+{q:"Ce este matricea de adiacență?",a:["Reprezentare a grafurilor","Algoritm"],correct:0},
+{q:"Ce este un graf bipartit?",a:["Două mulțimi de noduri","Graf complet"],correct:0}
+];
+let current = 0;
+let score = 0;
+let shuffled = [];
+
+function shuffle(array){
+    return array.sort(()=>Math.random()-0.5);
+}
+
+function loadQuestion(){
+    if(current >= shuffled.length){
+        showResult();
+        return;
+    }
+
+    let q = shuffled[current];
+    document.getElementById("question").innerText = q.q;
+
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.a.forEach((ans, i)=>{
+        let btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.onclick = ()=>checkAnswer(i);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(i){
+    let q = shuffled[current];
+
+    if(i === q.correct){
+        score++;
+    }
+
+    current++;
+    loadQuestion();
+}
+
+function showResult(){
+    let text = "";
+
+    if(score === shuffled.length){
+        text = "Perfect! 🔥";
+    } else if(score >= shuffled.length/2){
+        text = "Foarte bine! 👏";
+    } else {
+        text = "Mai exersează 😄";
+    }
+
+    document.getElementById("question").innerText = "Scor: " + score + "/" + shuffled.length;
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("result").innerText = text;
+}
+
+function restartQuiz(){
+    shuffled = shuffle([...questions]);
+    current = 0;
+    score = 0;
+    document.getElementById("result").innerText = "";
+    loadQuestion();
+}
+
+// start automat
+restartQuiz();
+
+</script>
+
+</body>
+</html>
